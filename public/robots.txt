@@ -1,0 +1,31 @@
+# Canonical root robots.txt for davidjcrawford.github.io
+# (Root-domain conventions like this and llms.txt are authoritative here, at the
+#  domain root — unlike the /Portfolio project subpath.)
+
+User-agent: *
+Allow: /
+
+# Reputable AI crawlers are explicitly welcome — both the profile and the portfolio.
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Perplexity-User
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+
+# A curated map for agents lives at /llms.txt
+Sitemap: https://davidjcrawford.github.io/sitemap.xml

@@ -1,0 +1,154 @@
+---
+// The front-door header. Same vocabulary as the Portfolio's HeaderBar — the glitchy
+// "DJC" wordmark and the mono "instrument-panel" nav — but on the light hero field
+// (rather than the Portfolio's black equipment bar) so the airy split-hero composition
+// reads as one calm surface. Two links only: the Portfolio and GitHub.
+const PORTFOLIO = 'https://davidjcrawford.github.io/Portfolio/';
+const GITHUB = 'https://github.com/DavidJCrawford';
+---
+
+<header class="bar">
+  <div class="bar-inner">
+    <span class="wordmark" data-text="DJC" aria-label="David J Crawford">DJC</span>
+    <nav class="nav" aria-label="Primary">
+      <a class="unstyled nav-link" href={PORTFOLIO}>Portfolio <span aria-hidden="true">↗</span></a>
+      <a class="unstyled nav-link" href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .bar {
+    position: absolute;
+    inset: 0 0 auto 0;
+    z-index: 50;
+  }
+  .bar-inner {
+    height: var(--bar-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-inline: var(--gutter);
+    padding-block-start: var(--space-3);
+  }
+  .wordmark {
+    /* serif italic monogram — a near-twin of the "D" favicon; ink-on-light here */
+    position: relative;
+    display: inline-block;
+    isolation: isolate;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 600;
+    font-size: 2rem;
+    line-height: 1;
+    letter-spacing: 0.005em;
+    color: var(--ink);
+    white-space: nowrap;
+    cursor: default;
+  }
+  /* Glitch ghosts: grey + accent layers BEHIND the crisp ink text; JS drives the offsets. */
+  .wordmark::before,
+  .wordmark::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0;
+    filter: blur(0.4px);
+    transition: opacity 110ms var(--ease);
+    will-change: transform, clip-path;
+  }
+  .wordmark::before {
+    color: #cbc8c0;
+    transform: translate(var(--ax, 0px), var(--ay, 0px));
+    clip-path: var(--aclip, inset(0 0 0 0));
+  }
+  .wordmark::after {
+    color: var(--accent);
+    transform: translate(var(--bx, 0px), var(--by, 0px));
+    clip-path: var(--bclip, inset(0 0 0 0));
+  }
+  .bar:hover .wordmark::before,
+  .bar:hover .wordmark::after { opacity: 0.92; }
+  @media (prefers-reduced-motion: reduce) {
+    .bar:hover .wordmark::before { opacity: 0.55; --ax: -1px; }
+    .bar:hover .wordmark::after { opacity: 0.55; --bx: 1px; }
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(var(--space-3), 2vw, var(--space-5));
+  }
+  .nav-link {
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: var(--fs-label);
+    color: var(--ink-soft);
+    padding-block: var(--space-1);
+    border-bottom: 1px solid transparent;
+    transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  }
+  .nav-link:hover {
+    color: var(--ink);
+    border-bottom-color: var(--accent);
+  }
+</style>
+
+<script>
+  // Truly-erratic glitch jitter for the "DJC" ghost layers, only while the pointer is
+  // over the header. JS can't style pseudo-elements directly, so it sets CSS custom
+  // properties on the wordmark that ::before/::after read. (Ported from the Portfolio.)
+  const bar = document.querySelector('.bar');
+  const mark = document.querySelector('.wordmark');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (bar && mark && !reduce) {
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const band = () => {
+      if (Math.random() < 0.4) return 'inset(0 0 0 0)';
+      const top = Math.round(rnd(0, 62));
+      const bot = Math.round(rnd(0, 84 - top));
+      return `inset(${top}% 0 ${bot}% 0)`;
+    };
+    const set = (ax, ay, ac, bx, by, bc) => {
+      const s = mark.style;
+      s.setProperty('--ax', ax + 'px'); s.setProperty('--ay', ay + 'px'); s.setProperty('--aclip', ac);
+      s.setProperty('--bx', bx + 'px'); s.setProperty('--by', by + 'px'); s.setProperty('--bclip', bc);
+    };
+    const rest = () => set(0, 0, 'inset(0 0 0 0)', 0, 0, 'inset(0 0 0 0)');
+
+    let hovering = false, raf = 0, last = 0, wait = 0;
+    const tick = (t) => {
+      if (!hovering) return;
+      if (t - last >= wait) {
+        last = t;
+        wait = rnd(45, 130);
+        if (Math.random() < 0.22) {
+          rest();
+        } else {
+          const big = Math.random() < 0.18 ? 11 : 6;
+          set(
+            +rnd(-big, big).toFixed(1), +rnd(-3, 3).toFixed(1), band(),
+            +rnd(-big, big).toFixed(1), +rnd(-3, 3).toFixed(1), band(),
+          );
+        }
+      }
+      raf = requestAnimationFrame(tick);
+    };
+
+    bar.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'touch') return;
+      hovering = true; last = 0; wait = 0;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(tick);
+    });
+    bar.addEventListener('pointerleave', () => {
+      hovering = false;
+      cancelAnimationFrame(raf);
+      rest();
+    });
+  }
+</script>

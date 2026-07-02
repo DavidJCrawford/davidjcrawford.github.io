@@ -1,0 +1,222 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const PORTFOLIO = 'https://davidjcrawford.github.io/Portfolio/';
+const GITHUB = 'https://github.com/DavidJCrawford';
+
+// The stat row echoes the reference's two-cell shape, kept truthful (no invented metrics):
+// three careers, ~two decades. Adjust the numbers/labels freely.
+const stats = [
+  { figure: '3', label: 'Careers' },
+  { figure: '20+', label: 'Years in product' },
+];
+---
+
+<BaseLayout>
+  <section class="hero">
+    <!-- Left edge rail: rotated role + year, in the mono instrument-panel voice -->
+    <div class="rail" aria-hidden="true">
+      <span class="rail__role">AI Product Manager</span>
+      <span class="rail__line"></span>
+      <span class="rail__year">2026</span>
+    </div>
+
+    <div class="hero__text">
+      <dl class="stats">
+        {stats.map((s) => (
+          <div class="stat">
+            <dt class="stat__figure">{s.figure}</dt>
+            <dd class="stat__label">{s.label}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <h1 class="hello">Hello</h1>
+      <p class="lede">— I'm David J&nbsp;Crawford. Engineering, design, and now&nbsp;AI&nbsp;product.</p>
+
+      <div class="cta">
+        <a class="cta__primary" href={PORTFOLIO}>View the portfolio <span aria-hidden="true">↗</span></a>
+        <a class="cta__link unstyled" href={GITHUB} target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+
+    <!-- Portrait: monochrome placeholder now; swap the <img> in when the photo's ready
+         (see the comment below) and delete the .portrait__ph block. -->
+    <div class="hero__media">
+      <div class="portrait">
+        {/* <img src="/portrait.jpg" alt="David J Crawford" class="portrait__img" /> */}
+        <div class="portrait__ph">
+          <span class="portrait__mono">D</span>
+          <span class="portrait__caption">Portrait — coming soon</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: stretch;
+  }
+
+  /* --- Left-edge rail ------------------------------------------------------- */
+  .rail {
+    position: absolute;
+    left: var(--gutter);
+    top: var(--bar-h);
+    bottom: var(--space-5);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    z-index: 2;
+  }
+  .rail__role,
+  .rail__year {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg); /* read bottom-to-top */
+    font-family: var(--mono);
+    font-size: var(--fs-label);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .rail__line { flex: 1; width: 1px; background: var(--rule); }
+
+  /* --- Text column ---------------------------------------------------------- */
+  .hero__text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-block: calc(var(--bar-h) + var(--space-4)) var(--space-6);
+    padding-inline: clamp(var(--space-6), 7vw, 9rem) var(--space-5);
+  }
+
+  .stats {
+    display: flex;
+    gap: clamp(var(--space-5), 5vw, var(--space-7));
+    margin: 0 0 var(--space-6);
+  }
+  .stat { margin: 0; }
+  .stat__figure {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+  }
+  .stat__label {
+    margin: var(--space-1) 0 0;
+    font-family: var(--mono);
+    font-size: var(--fs-label);
+    letter-spacing: 0.08em;
+    color: var(--ink-soft);
+  }
+
+  .hello {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(4.5rem, 2rem + 15vw, 12rem);
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    color: var(--ink);
+    margin: 0;
+  }
+  .lede {
+    font-family: var(--serif);
+    font-size: var(--fs-dek);
+    line-height: 1.4;
+    color: var(--ink-soft);
+    margin: var(--space-4) 0 0;
+    max-width: 34ch;
+  }
+
+  .cta {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-5);
+    margin-top: var(--space-6);
+  }
+  .cta__primary {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: var(--fs-h3);
+    letter-spacing: -0.01em;
+    color: var(--accent);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
+    transition: color var(--dur) var(--ease), text-decoration-color var(--dur) var(--ease);
+  }
+  .cta__primary:hover { color: var(--accent-hover); text-decoration-color: var(--accent); }
+  .cta__link {
+    font-family: var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: var(--fs-label);
+    color: var(--ink-soft);
+    border-bottom: 1px solid transparent;
+    padding-block: var(--space-1);
+    transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+  }
+  .cta__link:hover { color: var(--ink); border-bottom-color: var(--accent); }
+
+  /* --- Portrait ------------------------------------------------------------- */
+  .hero__media { position: relative; overflow: hidden; }
+  .portrait { position: absolute; inset: 0; }
+  .portrait__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    filter: grayscale(1) contrast(1.02); /* match the B&W reference */
+  }
+  /* Placeholder — a quiet grey field with a faint monogram; grayscale to match the photo. */
+  .portrait__ph {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(160deg, #edeae4 0%, #ddd9d1 55%, #d0ccc3 100%);
+  }
+  .portrait__mono {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(9rem, 22vw, 20rem);
+    line-height: 1;
+    color: rgba(26, 26, 24, 0.06);
+    user-select: none;
+  }
+  .portrait__caption {
+    position: absolute;
+    left: var(--space-4);
+    bottom: var(--space-4);
+    font-family: var(--mono);
+    font-size: var(--fs-label);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  /* --- Responsive: stack below the split ------------------------------------ */
+  @media (max-width: 60rem) {
+    .hero { grid-template-columns: 1fr; }
+    .rail { display: none; }
+    .hero__text {
+      padding-inline: var(--gutter);
+      padding-block: calc(var(--bar-h) + var(--space-5)) var(--space-6);
+      order: 1;
+    }
+    .hero__media { order: 2; min-height: 60svh; }
+    .stats { margin-bottom: var(--space-5); }
+  }
+</style>
