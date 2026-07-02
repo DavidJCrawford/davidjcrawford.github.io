@@ -40,16 +40,16 @@ const stats = [
       </div>
     </div>
 
-    <!-- Portrait: monochrome placeholder now; swap the <img> in when the photo's ready
-         (see the comment below) and delete the .portrait__ph block. -->
+    <!-- Portrait: black-and-white, on a warm off-white ground that blends with the page. -->
     <div class="hero__media">
-      <div class="portrait">
-        {/* <img src="/portrait.jpg" alt="David J Crawford" class="portrait__img" /> */}
-        <div class="portrait__ph">
-          <span class="portrait__mono">D</span>
-          <span class="portrait__caption">Portrait — coming soon</span>
-        </div>
-      </div>
+      <img
+        class="portrait__img"
+        src="/portrait.jpg"
+        alt="David J Crawford"
+        width="1600"
+        height="1501"
+        fetchpriority="high"
+      />
     </div>
   </section>
 </BaseLayout>
@@ -170,41 +170,14 @@ const stats = [
   .cta__link:hover { color: var(--ink); border-bottom-color: var(--accent); }
 
   /* --- Portrait ------------------------------------------------------------- */
-  .hero__media { position: relative; overflow: hidden; }
-  .portrait { position: absolute; inset: 0; }
+  .hero__media { position: relative; overflow: hidden; background: var(--paper); }
   .portrait__img {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center top;
-    filter: grayscale(1) contrast(1.02); /* match the B&W reference */
-  }
-  /* Placeholder — a quiet grey field with a faint monogram; grayscale to match the photo. */
-  .portrait__ph {
-    position: absolute;
-    inset: 0;
-    display: grid;
-    place-items: center;
-    background: linear-gradient(160deg, #edeae4 0%, #ddd9d1 55%, #d0ccc3 100%);
-  }
-  .portrait__mono {
-    font-family: var(--serif);
-    font-style: italic;
-    font-weight: 600;
-    font-size: clamp(9rem, 22vw, 20rem);
-    line-height: 1;
-    color: rgba(26, 26, 24, 0.06);
-    user-select: none;
-  }
-  .portrait__caption {
-    position: absolute;
-    left: var(--space-4);
-    bottom: var(--space-4);
-    font-family: var(--mono);
-    font-size: var(--fs-label);
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink-soft);
+    object-position: center; /* square-ish source; sides crop, subject stays centred */
   }
 
   /* --- Responsive: stack below the split ------------------------------------ */

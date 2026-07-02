@@ -53,13 +53,11 @@ const N = 7; // chain length — lead is biggest, tail tapers (the comet)
     const ACCENT = [255, 75, 51];   // #FF4B33, once caught up (still ~500ms)
     const lerp = (a, b, n) => a + (b - a) * n;
 
-    // The header bar (sticky, top) and footer (bottom of the page) are both black —
-    // flip the comet to white while it's over either. Re-measure on scroll/resize
-    // since the footer's on-screen position moves as you scroll.
-    // Any of these dark regions flips the comet to white while it's over them.
-    // The header is sticky and the footer / brain canvas shift as you scroll, so
-    // re-measure on scroll/resize.
-    const darkEls = ['.bar', '.foot', '[data-cursor-dark]']
+    // This site has no dark regions — the header sits on the light field (unlike the
+    // Portfolio's black bar), so the comet should stay black throughout. Only elements
+    // that explicitly opt in via [data-cursor-dark] flip it to white; re-measure on
+    // scroll/resize in case any such region moves.
+    const darkEls = ['[data-cursor-dark]']
       .flatMap((s) => Array.from(document.querySelectorAll(s)));
     // Light regions (e.g. an open drawer) sit ON TOP of a dark canvas — over them the
     // comet should be black. Measured per-frame since they slide/open.
