@@ -79,7 +79,13 @@ const jsonLd = {
     <meta property="og:type" content="profile" />
     <meta property="og:url" content={canonical} />
     <meta name="color-scheme" content="light" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- PNG and ICO as well as SVG: Safari ignores SVG favicons and would otherwise reuse an icon
+         cached from another site on this github.io host. Versioned to refresh old caches. -->
+    <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
+    <link rel="icon" href="/favicon-32.png?v=2" sizes="32x32" type="image/png" />
+    <link rel="icon" href="/favicon-16.png?v=2" sizes="16x16" type="image/png" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <link rel="alternate" type="text/plain" href="/llms.txt" title="llms.txt (map for AI agents)" />
   </head>
